@@ -1,0 +1,39 @@
+# Stochastic Force Inference (SFI)
+
+> Python library (JAX) that learns stochastic differential equations, i.e. Langevin dynamics, from time series and trajectory data: drift or force and diffusion fields with error bars, sparse model selection (PASTIS), entropy production, overdamped and underdamped dynamics, interacting particles, spatial fields. Install with `pip install StochasticForceInference`; import as `SFI`. Agents: `python -m SFI guide` prints a workflow guide matched to the installed version.
+
+SFI applies to drift and diffusion estimation (first and second Kramers–Moyal coefficients, Fokker–Planck models), equation discovery from noisy stochastic data, force and diffusivity maps from single-particle tracking, Ornstein–Uhlenbeck and trap calibration fits, population dynamics (microbial and ecological abundances, species interactions), gene-expression and other concentration levels with state-dependent noise, noisy oscillators and chaotic signals, cell migration and animal movement (underdamped, from positions alone), interaction forces between particles, and entropy production. It does not cover categorical data, small counts or events, forecasting without an equation, or jump processes.
+
+## Start here
+
+- [Guide for AI agents](https://stochasticforceinference.readthedocs.io/en/stable/AGENT_GUIDE.md): when SFI applies, the standard workflow, the decisions to make, data pitfalls, reading the results, mapping from the original SFI scripts (Markdown)
+- [Is SFI right for my data?](https://stochasticforceinference.readthedocs.io/en/stable/start_here.html): routes by data type, the same problem under other names
+- [Installation](https://stochasticforceinference.readthedocs.io/en/stable/install.html)
+- [Tutorial](https://stochasticforceinference.readthedocs.io/en/stable/gallery/ou_demo.html): simulate, infer, select a model, validate and save, end to end
+- [Experimental-data workflow](https://stochasticforceinference.readthedocs.io/en/stable/gallery/experimental_workflow_demo.html): noisy tracked data, linear and parametric estimators compared
+
+## User guides
+
+- [Trajectory data](https://stochasticforceinference.readthedocs.io/en/stable/trajectory/user_guide.html): loading arrays and tracking tables, masks for missing frames, multiple experiments
+- [Running inference](https://stochasticforceinference.readthedocs.io/en/stable/inference/user_guide.html): choosing between the linear and parametric estimators
+- [Noise and sampling](https://stochasticforceinference.readthedocs.io/en/stable/inference/noise_and_sampling.html): localization error and coarse frame intervals
+- [Underdamped dynamics](https://stochasticforceinference.readthedocs.io/en/stable/inference/underdamped.html): inertial systems from positions alone
+- [Sparse model selection](https://stochasticforceinference.readthedocs.io/en/stable/inference/sparsity_guide.html): PASTIS, AIC, BIC
+- [Diagnostics](https://stochasticforceinference.readthedocs.io/en/stable/diagnostics.html): residual tests and what their failures mean
+- [Building models](https://stochasticforceinference.readthedocs.io/en/stable/bases/user_guide.html): polynomial, pair-interaction and custom bases
+- [Interacting particles](https://stochasticforceinference.readthedocs.io/en/stable/particles/user_guide.html)
+- [Stochastic thermodynamics](https://stochasticforceinference.readthedocs.io/en/stable/inference/stochastic_thermodynamics.html): energy landscapes, probability currents, entropy production
+- [What's new](https://stochasticforceinference.readthedocs.io/en/stable/whatsnew.html): changes by version, migration notes
+
+## Reference
+
+- [API reference](https://stochasticforceinference.readthedocs.io/en/stable/api_frontend.html)
+- [Public API map](https://github.com/ronceray/StochasticForceInference/blob/main/_project_index/api_map.md): every public module, class and function with its signature (Markdown)
+- [Gallery of worked examples](https://stochasticforceinference.readthedocs.io/en/stable/gallery/index.html)
+- [Source code](https://github.com/ronceray/StochasticForceInference)
+
+## Optional
+
+- [Physics reference](https://stochasticforceinference.readthedocs.io/en/stable/physics_reference.html)
+- [Glossary](https://stochasticforceinference.readthedocs.io/en/stable/glossary.html)
+- [How to cite](https://stochasticforceinference.readthedocs.io/en/stable/#how-to-cite)

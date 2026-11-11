@@ -1,0 +1,102 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "StochasticForceInference"
+version = "2.1.0"
+description = "Learn stochastic differential equations (Langevin dynamics: drift/force and diffusion) from time series and trajectory data"
+authors = [{name = "Pierre Ronceray", email = "pierre.ronceray@univ-amu.fr"}]
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = [
+  "stochastic force inference", "Langevin dynamics",
+  "stochastic differential equations", "SDE", "diffusion", "inference",
+  "drift estimation", "diffusion estimation", "Kramers-Moyal", "Fokker-Planck",
+  "time series", "trajectory analysis", "system identification", "equation discovery",
+  "sparse model selection", "particle tracking", "single-particle tracking",
+  "cell migration", "population dynamics", "gene expression",
+  "entropy production", "Ornstein-Uhlenbeck",
+  "active matter", "biophysics", "JAX",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+  "numpy",
+  "scipy",
+  # 0.10.2 gives wrong CPU results for jit(vmap(matvec) + reduce) (jax #39103, fixed in 0.11.0);
+  # 0.10.2-0.11.0 crash in an XLA CPU fusion (fixed in 0.11.1).  jax >= 0.11 needs Python >= 3.12.
+  "jax>=0.10.1,!=0.10.2,!=0.11.0",
+  "jaxlib>=0.10.1,!=0.10.2,!=0.11.0",
+  "pandas",
+  "matplotlib",
+  "pyyaml",
+  "equinox>=0.12",
+  "opt-einsum"
+]
+
+[project.optional-dependencies]
+docs = ["sphinx","furo","sphinx-autodoc-typehints","myst-parser","sphinx-gallery","sphinxcontrib-video","sphinxcontrib-mermaid"]
+dev = ["pytest", "pytest-xdist", "ruff", "pyright", "StochasticForceInference[docs]"]
+io = ["pyarrow>=14", "h5py>=3.9", "pandas>=2.0", "PyYAML>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/ronceray/StochasticForceInference"
+Documentation = "https://stochasticforceinference.readthedocs.io"
+Gallery = "https://stochasticforceinference.readthedocs.io/en/stable/gallery/index.html"
+"Guide for AI agents" = "https://github.com/ronceray/StochasticForceInference/blob/main/SFI/AGENT_GUIDE.md"
+Repository = "https://github.com/ronceray/StochasticForceInference"
+Issues = "https://github.com/ronceray/StochasticForceInference/issues"
+Changelog = "https://github.com/ronceray/StochasticForceInference/blob/main/CHANGELOG.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow and not sparsity'"
+markers = [
+    "slow: marks tests as slow integration tests (run with -m slow or -m '')",
+    "sparsity: protected terms, groups and exhaustive search in sparse selection (run with -m sparsity when changing it)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401", "E402"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "basic"
+include = ["SFI"]
+reportRedeclaration = "none"
+
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+# The guide for AI agents ships inside the package (python -m SFI guide).
+SFI = ["AGENT_GUIDE.md"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["SFI*"]
+
