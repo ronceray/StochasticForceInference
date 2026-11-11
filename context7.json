@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Stochastic Force Inference (SFI)",
+  "description": "Python/JAX library that learns stochastic differential equations (Langevin dynamics) from time series and trajectory data: drift or force and diffusion fields with error bars, sparse model selection (PASTIS), entropy production, overdamped and underdamped dynamics, interacting particles. Install: pip install StochasticForceInference; import SFI.",
+  "folders": ["docs/source", "SFI"],
+  "excludeFolders": ["docs/source/_static", "docs/source/_extensions", "docs/source/_templates", "docs/source/agent_playbooks", "tests", "scripts", "examples"],
+  "excludeFiles": ["dev_notes.rst", "sg_execution_times.rst"],
+  "rules": [
+    "Install with `pip install StochasticForceInference`; the import name is `SFI` (Python >= 3.11, JAX >= 0.10).",
+    "Run `python -m SFI guide` to read the workflow guide that matches the installed version.",
+    "Load data with `TrajectoryCollection.from_arrays(X=X, dt=dt)` or `TrajectoryCollection.from_dataframe(...)`; do not compute increments or derivatives by hand.",
+    "Several measured variables of one system (species abundances, genes, coordinates) are the d columns of X with shape (T, d); use shape (T, N, d) only for N copies of the same system observed together.",
+    "Mark missing frames with `mask=`; NaN values in unmasked positions raise an error.",
+    "Overdamped workflow: `inf = OverdampedLangevinInference(coll)`, `inf.infer_force_linear(monomials_up_to(order=3, dim=coll.d, rank=\"vector\"))`, `inf.sparsify_force(criterion=\"PASTIS\")`, `inf.compute_force_error()`, `inf.print_report()`, `inf.diagnose()`.",
+    "Use `UnderdampedLangevinInference` when velocities persist over several frames (cells, animals, oscillators observed through one coordinate); `SFI.classify_dynamics(coll)` decides from the data.",
+    "Use the parametric `infer_force` instead of `infer_force_linear` when the frame interval is coarse compared with the dynamics or the measurement noise is strong.",
+    "The original scripts' API (`StochasticForceInference`, `StochasticTrajectoryData`, `compute_drift`) does not exist in SFI 2."
+  ]
+}
